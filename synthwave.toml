@@ -1,0 +1,36 @@
+[[themes]]
+name = "Synthwave"
+[themes.palette]
+background = "#0d0221"
+foreground = "#ffffff"
+black = "#0d0221"
+red = "#ff6ec7"
+green = "#00d9ff"
+yellow = "#ff9f43"
+blue = "#ff00ff"
+magenta = "#c71585"
+cyan = "#00ffff"
+white = "#f8f8f2"
+bright_black = "#2a2a40"
+bright_red = "#ff6ec7"
+bright_green = "#00d9ff"
+bright_yellow = "#ffcc00"
+bright_blue = "#ff00ff"
+bright_magenta = "#c71585"
+bright_cyan = "#00ffff"
+bright_white = "#ffffff"
+
+[themes.component_style]
+selection = { bg = "#2a2a40", modifiers = ["Bold"] }
+block_title = { fg = "#ff00ff", modifiers = ["Bold"] }
+playback_track = { fg = "#00d9ff", modifiers = ["Bold"] }
+playback_album = { fg = "#ff6ec7" }
+playback_metadata = { fg = "#9d4edd" }
+playback_progress_bar = { bg = "#2a2a40", fg = "#00d9ff" }
+current_playing = { fg = "#ff6ec7", modifiers = ["Bold"] }
+page_desc = { fg = "#00ffff", modifiers = ["Bold"] }
+table_header = { fg = "#ff00ff", modifiers = ["Bold"] }
+border = { fg = "#2a2a40" }
+playback_status = { fg = "#00d9ff", modifiers = ["Bold"] }
+playback_artists = { fg = "#ff6ec7", modifiers = ["Bold"] }
+playlist_desc = { fg = "#9d4edd" }

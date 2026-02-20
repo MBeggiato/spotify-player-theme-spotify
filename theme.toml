@@ -1,0 +1,36 @@
+[[themes]]
+name = "Spotify"
+[themes.palette]
+background = "#121212"
+foreground = "#FFFFFF"
+black = "#121212"
+red = "#E91429"
+green = "#1DB954"
+yellow = "#FFFFFF"
+blue = "#1DB954"
+magenta = "#1DB954"
+cyan = "#1DB954"
+white = "#B3B3B3"
+bright_black = "#282828"
+bright_red = "#E91429"
+bright_green = "#1DB954"
+bright_yellow = "#FFFFFF"
+bright_blue = "#1DB954"
+bright_magenta = "#1DB954"
+bright_cyan = "#1DB954"
+bright_white = "#FFFFFF"
+
+[themes.component_style]
+selection = { bg = "#282828", modifiers = ["Bold"] }
+block_title = { fg = "#1DB954", modifiers = ["Bold"] }
+playback_track = { fg = "#FFFFFF", modifiers = ["Bold"] }
+playback_album = { fg = "#B3B3B3" }
+playback_metadata = { fg = "#535353" }
+playback_progress_bar = { bg = "#282828", fg = "#1DB954" }
+current_playing = { fg = "#1DB954", modifiers = ["Bold"] }
+page_desc = { fg = "#1DB954", modifiers = ["Bold"] }
+table_header = { fg = "#B3B3B3", modifiers = ["Bold"] }
+border = { fg = "#282828" }
+playback_status = { fg = "#1DB954", modifiers = ["Bold"] }
+playback_artists = { fg = "#B3B3B3", modifiers = ["Bold"] }
+playlist_desc = { fg = "#535353" }

@@ -1,6 +1,6 @@
 # Theme Collection for spotify_player
 
-A comprehensive collection of 32 themes for the [spotify_player](https://github.com/aome510/spotify-player) terminal application, including recreations of popular music streaming services, popular color schemes, and creative themes.
+A comprehensive collection of 36 themes for the [spotify_player](https://github.com/aome510/spotify-player) terminal application, including recreations of popular music streaming services, popular color schemes, and creative themes.
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
@@ -37,7 +37,7 @@ wget -q -O - https://raw.githubusercontent.com/MBeggiato/spotify-player-theme-sp
 
 ## Usage
 
-Once installed, you can switch between all 32 themes directly in the application:
+Once installed, you can switch between all 36 themes directly in the application:
 
 1. Press `T` to open the theme switcher popup
 2. Select any theme from the list (e.g., Spotify, Gruvbox, Tokyo Night, etc.)
@@ -89,7 +89,7 @@ Click on each category to expand and view the themes.
 </details>
 
 <details>
-<summary><b>Popular Terminal Themes (8)</b></summary>
+<summary><b>Popular Terminal Themes (12)</b></summary>
 
 <table>
 <tr>
@@ -100,6 +100,26 @@ Click on each category to expand and view the themes.
 <td width="50%">
 <b>Dracula</b><br>High contrast with vibrant purples, pinks, and greens.<br><br>
 <img src="screenshots/dracula.png" width="400">
+</td>
+</tr>
+<tr>
+<td width="50%">
+<b>Catppuccin Frappé</b><br>Catppuccin's muted dark flavor with pastel accents on a deep blue-gray base.<br><br>
+<img src="screenshots/catppuccin_frappe.png" width="400">
+</td>
+<td width="50%">
+<b>Catppuccin Latte</b><br>Catppuccin's light flavor with vibrant accents on a warm off-white base.<br><br>
+<img src="screenshots/catppuccin_latte.png" width="400">
+</td>
+</tr>
+<tr>
+<td width="50%">
+<b>Catppuccin Macchiato</b><br>Catppuccin's mid-dark flavor balancing warmth and vibrancy.<br><br>
+<img src="screenshots/catppuccin_macchiato.png" width="400">
+</td>
+<td width="50%">
+<b>Catppuccin Mocha</b><br>Catppuccin's darkest flavor with rich pastels on a deep warm base.<br><br>
+<img src="screenshots/catppuccin_mocha.png" width="400">
 </td>
 </tr>
 <tr>

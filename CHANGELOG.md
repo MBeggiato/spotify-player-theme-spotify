@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.0] - 2026-03-02
+
+### Added
+- Added 4 Catppuccin themes: Frappé, Latte, Macchiato, and Mocha
+- Total theme count increased from 32 to 36
+
 ## [2.0.0] - 2025-02-20
 
 ### Added

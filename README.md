@@ -1,49 +1,95 @@
 # Theme Collection for spotify_player
 
-A comprehensive collection of 36 themes for the [spotify_player](https://github.com/aome510/spotify-player) terminal application, including recreations of popular music streaming services, popular color schemes, and creative themes.
+A collection of **36 themes** for [spotify_player](https://github.com/aome510/spotify-player), plus a browser gallery and live editor. Recreations of streaming services, popular terminal palettes, and original schemes — previewed in a terminal mock, exported as valid TOML.
+
+Not affiliated with Spotify AB.
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-## Installation
+## Live gallery and editor
 
-### Option 1: Manual Installation
+- **Gallery:** [mbeggiato.github.io/spotify-player-themes](https://mbeggiato.github.io/spotify-player-themes/)
+- **Editor:** [mbeggiato.github.io/spotify-player-themes/editor](https://mbeggiato.github.io/spotify-player-themes/editor)
 
-1. Download the theme definitions from `theme.toml`
-2. Add the content to your spotify_player theme configuration file:
-    - Linux/macOS: `~/.config/spotify-player/theme.toml`
-    - Windows: `%APPDATA%\spotify-player\theme.toml`
+The site is a static GitHub Pages app. Canonical theme data lives in [`theme.toml`](theme.toml); the gallery and editor load that file at runtime.
 
-3. Restart `spotify_player`
+### Using the editor
 
-### Option 2: Using curl (append to existing themes)
+1. Open a preset from the gallery, or start from **Editor** and pick a preset in the toolbar.
+2. The **preview** (Library / Theme popup / Lyrics) is the workbench. Click any colored region to edit that component.
+3. Use the inspector tabs:
+   - **Colors** — background, foreground, and the 16-color palette
+   - **Components** — foreground, background, and modifiers for the selected UI region
+   - **Presets** — search and load any bundled theme
+   - **More** — preview chrome (border, progress bar, playback position), contrast check, TOML source
+4. **Download** the snippet, append it to `~/.config/spotify-player/theme.toml`, then press `T` in spotify_player.
+
+The preview is a semantic mock of spotify_player, not pixel-perfect ratatui output. Drafts auto-save in the browser; leaving with unsaved changes warns you.
+
+**Toolbar:** preset switcher, theme name, Compare (side-by-side), More (copy TOML, import, share link, undo last load), Download.
+
+**Shortcuts** (when not typing in a field):
+
+| Key | Action |
+|-----|--------|
+| `Ctrl+S` / `Cmd+S` | Download TOML |
+| `/` | Open Presets tab and focus search |
+| `1` `2` `3` `4` | Colors / Components / Presets / More |
+| `Esc` | Deselect the preview region |
+| `?` | Shortcut list |
+
+Share a theme with **More → Share link** (URL hash). Recipients open the same theme in the editor with no account required.
+
+### Local development
 
 ```bash
-# Backup your existing theme file first
-cp ~/.config/spotify-player/theme.toml ~/.config/spotify-player/theme.toml.backup
-
-# Append the theme collection to your existing themes
-curl https://raw.githubusercontent.com/MBeggiato/spotify-player-theme-spotify/main/theme.toml >> ~/.config/spotify-player/theme.toml
+cd web
+npm install
+npm run dev
 ```
 
-### Option 3: Using wget (append to existing themes)
+Open [http://localhost:5173/spotify-player-themes/](http://localhost:5173/spotify-player-themes/). Vite uses the GitHub Pages base path. `theme.toml` from the repo root is copied into `web/public` on each build. See [`web/README.md`](web/README.md) for scripts and layout.
+
+## Installation
+
+### Option 1: Editor download
+
+Open a theme in the [editor](https://mbeggiato.github.io/spotify-player-themes/editor), click **Download**, and append the file to your config:
+
+- Linux/macOS: `~/.config/spotify-player/theme.toml`
+- Windows: `%APPDATA%\spotify-player\theme.toml`
+
+Then press `T` in spotify_player (or set `theme = "Your Theme"` in `app.toml`).
+
+### Option 2: Manual copy from the repo
+
+1. Copy theme blocks from [`theme.toml`](theme.toml)
+2. Append them to the same config path as above
+3. Restart `spotify_player` or press `T`
+
+### Option 3: curl (append the full collection)
 
 ```bash
-# Backup your existing theme file first
 cp ~/.config/spotify-player/theme.toml ~/.config/spotify-player/theme.toml.backup
+curl https://raw.githubusercontent.com/MBeggiato/spotify-player-themes/main/theme.toml >> ~/.config/spotify-player/theme.toml
+```
 
-# Append the theme collection to your existing themes
-wget -q -O - https://raw.githubusercontent.com/MBeggiato/spotify-player-theme-spotify/main/theme.toml >> ~/.config/spotify-player/theme.toml
+### Option 4: wget
+
+```bash
+cp ~/.config/spotify-player/theme.toml ~/.config/spotify-player/theme.toml.backup
+wget -q -O - https://raw.githubusercontent.com/MBeggiato/spotify-player-themes/main/theme.toml >> ~/.config/spotify-player/theme.toml
 ```
 
 ## Usage
 
-Once installed, you can switch between all 36 themes directly in the application:
+Once installed, switch themes in the application:
 
-1. Press `T` to open the theme switcher popup
-2. Select any theme from the list (e.g., Spotify, Gruvbox, Tokyo Night, etc.)
-3. Press `Enter` to apply the theme
+1. Press `T` to open the theme switcher
+2. Select a theme (e.g. Spotify, Gruvbox, Tokyo Night)
+3. Press `Enter` to apply it
 
-Alternatively, you can set your default theme by editing your `app.toml`:
+Or set a default in `app.toml`:
 
 ```toml
 theme = "Spotify"  # Or any other theme name
@@ -307,6 +353,7 @@ We welcome contributions! Here's how you can help improve this theme collection:
 
 - **Add new themes** - Create entirely new theme designs
 - **Improve existing themes** - Fix color issues, improve contrast, or refine component styles
+- **Editor / gallery** - Improve the web workbench (preview, inspector, export)
 - **Add screenshots** - Help us document themes better
 - **Fix bugs** - Report and fix issues with theme definitions
 - **Documentation** - Improve README, add guides, or fix typos
@@ -377,24 +424,27 @@ playlist_desc = { fg = "#888888" }
    ```bash
    git checkout -b feature/your-theme-name
    ```
-3. **Add your theme** to `theme.toml` following the format above
-4. **Test your theme**:
+3. **Design the theme** (optional but recommended):
+   - Run the editor locally (`cd web && npm run dev`) or use the [live editor](https://mbeggiato.github.io/spotify-player-themes/editor)
+   - Start from a close preset, tweak palette and component styles, then **Download** or **Copy TOML**
+4. **Add your theme** to `theme.toml` following the format above (paste the downloaded `[[themes]]` block)
+5. **Test your theme**:
    - Copy `theme.toml` to your spotify_player config directory
-   - Launch spotify_player and test with `T` key to switch themes
-   - Verify all UI elements look good and are readable
-5. **Add a screenshot**:
+   - Launch spotify_player and test with `T` to switch themes
+   - Verify UI elements are readable (the editor contrast check is a starting point, not a substitute)
+6. **Add a screenshot**:
    - Take a screenshot of your theme in action
    - Name it appropriately (e.g., `your_theme.png`)
    - Add it to the `screenshots/` directory
-6. **Update README** (if adding a new theme):
+7. **Update README** (if adding a new theme):
    - Add your theme to the appropriate category in the Themes section
    - Include your screenshot with a brief description
-7. **Commit your changes** with a clear message:
+8. **Commit your changes** with a clear message:
    ```bash
    git add theme.toml screenshots/your_theme.png README.md
    git commit -m "Add Your Theme theme"
    ```
-8. **Push to your fork** and create a pull request
+9. **Push to your fork** and create a pull request
 
 ### Commit Message Conventions
 
@@ -434,10 +484,12 @@ This theme is released under the MIT License. See [LICENSE](LICENSE) for details
 
 ## Acknowledgments
 
-- Built for the amazing [spotify_player](https://github.com/aome510/spotify-player) terminal application
-- Color palette inspired by the official [Spotify design system](https://developer.spotify.com/design)
+- Built for the [spotify_player](https://github.com/aome510/spotify-player) terminal application
+- Some palettes are inspired by existing terminal and product themes (Catppuccin, Gruvbox, Nord, and others); streaming-service looks are unofficial recreations
 
 ## Links
 
+- [Live gallery](https://mbeggiato.github.io/spotify-player-themes/)
+- [Live editor](https://mbeggiato.github.io/spotify-player-themes/editor)
 - [spotify_player Repository](https://github.com/aome510/spotify-player)
-- [spotify_player Documentation](https://github.com/aome510/spotify-player/blob/master/docs/config.md)
+- [spotify_player theme config](https://github.com/aome510/spotify-player/blob/master/docs/config.md)

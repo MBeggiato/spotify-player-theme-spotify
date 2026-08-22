@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "appRoot": "/home/marcel/source/spotify-player-themes/web",
+  "repoRoot": "/home/marcel/source/spotify-player-themes",
+  "contextRoot": "/home/marcel/source/spotify-player-themes",
+  "sessionRoot": "/home/marcel/source/spotify-player-themes/web/.impeccable/live",
+  "productPath": "/home/marcel/source/spotify-player-themes/PRODUCT.md",
+  "designPath": "/home/marcel/source/spotify-player-themes/DESIGN.md",
+  "resolvedFrom": "target:web/src/pages/EditorPage.tsx"
+}

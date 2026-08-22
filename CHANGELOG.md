@@ -2,7 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
-## [2.1.0] - 2026-03-02
+## [2.2.0] - 2026-08-22
+
+### Added
+- Live browser theme editor at `/editor` (GitHub Pages)
+- Landing page with theme gallery and palette swatches
+- GitHub Actions workflow for automatic Pages deployment
+
 
 ### Added
 - Added 4 Catppuccin themes: Frappé, Latte, Macchiato, and Mocha
